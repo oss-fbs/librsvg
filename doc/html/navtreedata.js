@@ -31,6 +31,9 @@ var NAVTREE =
       [ "API", "index.html#autotoc_md2", null ],
       [ "Example", "index.html#autotoc_md3", null ]
     ] ],
+    [ "Building", "index.html#building", [
+      [ "Fil-C", "index.html#filc", null ]
+    ] ],
     [ "Licence", "index.html#licence", null ],
     [ "Building this HTML", "index.html#autotoc_md4", null ],
     [ "Examples", "examples.html", [

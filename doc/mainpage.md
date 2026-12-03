@@ -72,6 +72,28 @@ and writes `example-out.png`.  Source: `cpp/example.cpp`.
 
 [Thank you](@ref thanks) — the people who built librsvg.
 
+## Building {#building}
+
+See `INSTALL` for the full Autotools sequence. Ordinary `./configure`
+uses the normal compiler; ordinary builds are unchanged.
+
+### Fil-C {#filc}
+
+Optional Fil-C compiler via `--enable-filc` (`auto`|`yes`|`no`). The
+default is `no` (normal compiler).
+
+- `no` (default): use the normal compiler.
+- `auto`: use `filcc` when found, otherwise fall back to the normal compiler.
+- `yes`: require `filcc`; configure fails if it is missing.
+
+Fil-C has its own ABI, so a Fil-C librsvg can only link against
+Fil-C-built dependencies. Every linked dependency must also be
+Fil-C-built.
+
+This host has Fil-C 0.687 at `/home/randy/filc/build/bin/filcc`
+(user-local pizfix; `/opt/fil` was not used because sudo was not
+available).
+
 ## Licence {#licence}
 
 The **library** (`librsvg-2.so`) is licensed under the GNU Library

@@ -190,6 +190,19 @@ Example</h2>
 <div class="line">    }</div>
 <div class="line">}</div>
 </div><!-- fragment --><p><a class="el" href="thanks.html">Thank you</a> — the people who built librsvg.</p>
+<h1><a class="anchor" id="building"></a>
+Building</h1>
+<p>See <code>INSTALL</code> for the full Autotools sequence. Ordinary <code>./configure</code> uses the normal compiler; ordinary builds are unchanged.</p>
+<h2><a class="anchor" id="filc"></a>
+Fil-C</h2>
+<p>Optional Fil-C compiler via <code>--enable-filc</code> (<code>auto</code>|<code>yes</code>|<code>no</code>). The default is <code>no</code> (normal compiler).</p>
+<ul>
+<li><code>no</code> (default): use the normal compiler.</li>
+<li><code>auto</code>: use <code>filcc</code> when found, otherwise fall back to the normal compiler.</li>
+<li><code>yes</code>: require <code>filcc</code>; configure fails if it is missing.</li>
+</ul>
+<p>Fil-C has its own ABI, so a Fil-C librsvg can only link against Fil-C-built dependencies. Every linked dependency must also be Fil-C-built.</p>
+<p>This host has Fil-C 0.687 at <code>/home/randy/filc/build/bin/filcc</code> (user-local pizfix; <code>/opt/fil</code> was not used because sudo was not available).</p>
 <h1><a class="anchor" id="licence"></a>
 Licence</h1>
 <p>The <b>library</b> (<code>librsvg-2.so</code>) is licensed under the GNU Library General Public License, version 2 or later. You may link this library from other programs; the library itself stays under this license. The full text is <a href="LICENCE-LIB">LICENCE-LIB</a>.</p>
