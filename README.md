@@ -110,6 +110,21 @@ See `INSTALL`.  Typical sequence:
 
 Do not run plain `make install` onto a live system prefix.
 
+**Fil-C.** Optional memory-safe compiler:
+
+    ./configure --enable-filc
+
+`--enable-filc` takes `auto`, `yes`, or `no`.  The default is `no`
+(ordinary compiler).  Configure with no Fil-C flag is unchanged.
+`auto` uses `filcc` when found and otherwise falls back.  `yes`
+requires `filcc` and fails if it is missing.
+
+This builds librsvg with the Fil-C memory-safe C compiler.  Fil-C
+adds runtime checks that catch buffer overflows, use-after-free, and
+other memory errors that ordinary C would not stop, making the
+library harder to exploit.  Fil-C has its own ABI, so a Fil-C
+librsvg can only link against Fil-C-built dependencies.
+
 C++
 ---
 
