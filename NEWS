@@ -49,6 +49,11 @@ Version 2.63.5
   cap.
 - rsvg-styles.c: Remove an unreachable second display branch. The
   live path already honors display:none.
+- Optional Fil-C compiler via --enable-filc (auto|yes|no). The default
+  remains the normal compiler. Fil-C has its own ABI, so a Fil-C
+  librsvg can only link against Fil-C-built dependencies. This host
+  has Fil-C 0.687 at /home/randy/filc (user-local pizfix;
+  /opt/fil was not used because sudo was not available).
 
 
 Version 2.63.4

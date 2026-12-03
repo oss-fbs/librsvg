@@ -901,6 +901,7 @@ ac_user_opts='
 enable_option_checking
 enable_silent_rules
 enable_maintainer_mode
+enable_filc
 enable_dependency_tracking
 enable_shared
 enable_static
@@ -1595,6 +1596,7 @@ Optional Features:
   --enable-maintainer-mode
                           enable make rules and dependencies not useful (and
                           sometimes confusing) to the casual installer
+  --enable-filc           use Fil-C compiler filcc (auto|yes|no, default=no)
   --enable-dependency-tracking
                           do not reject slow dependency extractors
   --disable-dependency-tracking
@@ -3566,6 +3568,69 @@ LIBRSVG_MINOR_VERSION=63
 
 LIBRSVG_MICRO_VERSION=5
 
+
+# Check whether --enable-filc was given.
+if test ${enable_filc+y}
+then :
+  enableval=$enable_filc;
+else case e in #(
+  e) enable_filc=no ;;
+esac
+fi
+
+case "x$enable_filc" in
+  x|xno) enable_filc=no ;;
+  xyes|xauto) ;;
+  *) as_fn_error $? "--enable-filc must be auto, yes, or no" "$LINENO" 5 ;;
+esac
+
+rsvg_filc_cc=
+if test "x$enable_filc" != "xno"; then
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for Fil-C compiler (filcc)" >&5
+printf %s "checking for Fil-C compiler (filcc)... " >&6; }
+  if test -n "$FILCC" && test -x "$FILCC"; then
+    rsvg_filc_cc=$FILCC
+  elif test -x /opt/fil/bin/filcc; then
+    rsvg_filc_cc=/opt/fil/bin/filcc
+  elif test -x /opt/fil/bin/filc; then
+    rsvg_filc_cc=/opt/fil/bin/filc
+  else
+    rsvg_filc_cc=`(command -v filcc) 2>/dev/null`
+    if test -z "$rsvg_filc_cc"; then
+      rsvg_filc_cc=`(command -v filc) 2>/dev/null`
+    fi
+  fi
+  if test -z "$rsvg_filc_cc" && test -n "$FILC_PREFIX"; then
+    for rsvg_filc_cand in "$FILC_PREFIX/bin/filcc" "$FILC_PREFIX/build/bin/filcc"; do
+      if test -x "$rsvg_filc_cand"; then
+        rsvg_filc_cc=$rsvg_filc_cand
+        break
+      fi
+    done
+  fi
+  if test -z "$rsvg_filc_cc"; then
+    for rsvg_filc_cand in "$HOME/filc/bin/filcc" "$HOME/filc/build/bin/filcc"; do
+      if test -x "$rsvg_filc_cand"; then
+        rsvg_filc_cc=$rsvg_filc_cand
+        break
+      fi
+    done
+  fi
+  if test -n "$rsvg_filc_cc"; then
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $rsvg_filc_cc" >&5
+printf "%s\n" "$rsvg_filc_cc" >&6; }
+    CC=$rsvg_filc_cc
+    export CC
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Fil-C has its own ABI; librsvg and every linked dependency must be built with Fil-C" >&5
+printf "%s\n" "$as_me: WARNING: Fil-C has its own ABI; librsvg and every linked dependency must be built with Fil-C" >&2;}
+  else
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: not found" >&5
+printf "%s\n" "not found" >&6; }
+    if test "x$enable_filc" = "xyes"; then
+      as_fn_error $? "--enable-filc=yes requires filcc (looked in /opt/fil/bin, PATH, and \$HOME/filc)" "$LINENO" 5
+    fi
+  fi
+fi
 
 
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking whether ln -s works" >&5

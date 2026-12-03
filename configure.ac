@@ -49,6 +49,64 @@ AC_SUBST([LIBRSVG_MINOR_VERSION],[rsvg_minor_version])
 AC_SUBST([LIBRSVG_MICRO_VERSION],[rsvg_micro_version])
 
 dnl ===========================================================================
+dnl Optional Fil-C compiler (https://fil-c.org/). Default is the normal CC so
+dnl ordinary builds are unchanged. Fil-C has its own ABI: a Fil-C librsvg can
+dnl only link against Fil-C-built dependencies.
+dnl ===========================================================================
+AC_ARG_ENABLE([filc],
+  [AS_HELP_STRING([--enable-filc],[use Fil-C compiler filcc (auto|yes|no, default=no)])],
+  [],[enable_filc=no])
+case "x$enable_filc" in
+  x|xno) enable_filc=no ;;
+  xyes|xauto) ;;
+  *) AC_MSG_ERROR([--enable-filc must be auto, yes, or no]) ;;
+esac
+
+rsvg_filc_cc=
+if test "x$enable_filc" != "xno"; then
+  AC_MSG_CHECKING([for Fil-C compiler (filcc)])
+  if test -n "$FILCC" && test -x "$FILCC"; then
+    rsvg_filc_cc=$FILCC
+  elif test -x /opt/fil/bin/filcc; then
+    rsvg_filc_cc=/opt/fil/bin/filcc
+  elif test -x /opt/fil/bin/filc; then
+    rsvg_filc_cc=/opt/fil/bin/filc
+  else
+    rsvg_filc_cc=`(command -v filcc) 2>/dev/null`
+    if test -z "$rsvg_filc_cc"; then
+      rsvg_filc_cc=`(command -v filc) 2>/dev/null`
+    fi
+  fi
+  if test -z "$rsvg_filc_cc" && test -n "$FILC_PREFIX"; then
+    for rsvg_filc_cand in "$FILC_PREFIX/bin/filcc" "$FILC_PREFIX/build/bin/filcc"; do
+      if test -x "$rsvg_filc_cand"; then
+        rsvg_filc_cc=$rsvg_filc_cand
+        break
+      fi
+    done
+  fi
+  if test -z "$rsvg_filc_cc"; then
+    for rsvg_filc_cand in "$HOME/filc/bin/filcc" "$HOME/filc/build/bin/filcc"; do
+      if test -x "$rsvg_filc_cand"; then
+        rsvg_filc_cc=$rsvg_filc_cand
+        break
+      fi
+    done
+  fi
+  if test -n "$rsvg_filc_cc"; then
+    AC_MSG_RESULT([$rsvg_filc_cc])
+    CC=$rsvg_filc_cc
+    export CC
+    AC_MSG_WARN([Fil-C has its own ABI; librsvg and every linked dependency must be built with Fil-C])
+  else
+    AC_MSG_RESULT([not found])
+    if test "x$enable_filc" = "xyes"; then
+      AC_MSG_ERROR([--enable-filc=yes requires filcc (looked in /opt/fil/bin, PATH, and \$HOME/filc)])
+    fi
+  fi
+fi
+
+dnl ===========================================================================
 
 AC_PROG_LN_S
 AC_PROG_CC
